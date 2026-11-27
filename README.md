@@ -79,3 +79,11 @@ chitrakatha/
 | `npm run build` | Run TypeScript checks (`tsconfig.app.json` & `tsconfig.node.json`) and build `dist/` |
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run ESLint across the project |
+
+## Deploying on Render
+
+This repository includes a [render.yaml](render.yaml) Blueprint configured as a Render Static Site (`npm ci && npm run build` publishing `dist/` with a `/* -> /index.html` SPA rewrite for React Router routes):
+
+1. Push the repository to GitHub/GitLab.
+2. In the Render dashboard, select **New + → Blueprint** (or **Static Site**) and connect the repository.
+3. Optionally set `VITE_CONTACT_EMAIL`, `VITE_WHATSAPP_NUMBER`, and `VITE_INSTAGRAM_URL` in Render's Environment settings, then deploy.

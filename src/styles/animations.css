@@ -1,0 +1,61 @@
+/* CHITRAKATHA — CSS Transitions & Editorial Micro-interactions */
+
+.ck-link-editorial {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  transition: color var(--ck-duration-micro) var(--ck-ease-editorial);
+}
+
+.ck-link-editorial::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--ck-duration-hover) var(--ck-ease-editorial);
+}
+
+.ck-link-editorial:hover::after,
+.ck-link-editorial:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.ck-image-zoom {
+  transition: transform var(--ck-duration-hover) var(--ck-ease-editorial);
+  will-change: transform;
+}
+
+.group:hover .ck-image-zoom {
+  transform: scale(1.045);
+}
+
+/* Artwork hover coordination */
+.ck-artwork-meta-shift {
+  transition: transform var(--ck-duration-hover) var(--ck-ease-editorial),
+    color var(--ck-duration-micro) var(--ck-ease-editorial);
+}
+
+.group:hover .ck-artwork-meta-shift {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ck-link-editorial::after,
+  .ck-image-zoom,
+  .ck-artwork-meta-shift {
+    transition: none;
+  }
+
+  .group:hover .ck-image-zoom,
+  .group:hover .ck-artwork-meta-shift {
+    transform: none;
+  }
+}

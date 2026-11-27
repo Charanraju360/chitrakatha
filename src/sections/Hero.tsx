@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import heroExhibitionImg from '@/assets/images/hero-kalamkari-linework.jpg';
 import { GentleParallax } from '@/components/MotionPrimitives';
-import { BRAND } from '@/data/siteConfig';
+import { BRAND, BRAND_MEDIA } from '@/data/siteConfig';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import {
   EDITORIAL_EASE,
@@ -46,10 +46,16 @@ export const Hero: React.FC = () => {
       >
         <GentleParallax distance={42}>
           <img
-            src={heroExhibitionImg}
+            src={BRAND_MEDIA.heroBackgroundUrl}
             alt="Traditional Indian Kalamkari ink linework drawing depicting a sacred wedding ceremony beneath an ornate mandapa arch with musicians and ceremonial offerings on textured cotton"
             fetchPriority="high"
             decoding="async"
+            referrerPolicy="no-referrer"
+            onError={(e) => {
+              if (e.currentTarget.src !== heroExhibitionImg) {
+                e.currentTarget.src = heroExhibitionImg;
+              }
+            }}
             className="w-full h-full object-cover object-center"
           />
         </GentleParallax>

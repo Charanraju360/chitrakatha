@@ -50,6 +50,14 @@ export const SITE_CONTACT = {
   instagramHandlePlaceholder: '@chitrakatha.exhibition (placeholder)',
 } as const;
 
+export const BRAND_MEDIA = {
+  /** Source: https://drive.google.com/file/d/1zkzjHM737XFuzkAhuLm_sa7BFQnQLde5/view?usp=drivesdk */
+  logoUrl: 'https://drive.google.com/thumbnail?id=1zkzjHM737XFuzkAhuLm_sa7BFQnQLde5&sz=w800',
+  /** Source: https://drive.google.com/file/d/1cTFBR2GgEqWo9UtXFV70mgyvW-3akqpA/view?usp=drivesdk */
+  heroBackgroundUrl:
+    'https://drive.google.com/thumbnail?id=1cTFBR2GgEqWo9UtXFV70mgyvW-3akqpA&sz=w2000',
+} as const;
+
 export const EXHIBITION_ROOMS = [
   { number: '01', id: 'home', title: 'Enter the World of Chitrakatha', phase: 'Phase 2' },
   { number: '02', id: 'our-story', title: 'The Story Behind the Art', phase: 'Phase 2' },

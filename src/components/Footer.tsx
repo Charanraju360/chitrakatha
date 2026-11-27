@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import chitrakathaLogo from '@/assets/images/chitrakatha-logo.jpg';
-import { BRAND, NAV_ITEMS, SITE_CONTACT } from '@/data/siteConfig';
+import { BRAND, BRAND_MEDIA, NAV_ITEMS, SITE_CONTACT } from '@/data/siteConfig';
 import { buildWhatsAppInquiryUrl } from '@/lib/whatsapp';
 import { HeritageDivider } from './HeritageDivider';
 
@@ -35,8 +35,14 @@ export const Footer: React.FC = () => {
           <div className="md:col-span-5 space-y-4">
             <Link to="/" className="inline-flex items-center gap-4">
               <img
-                src={chitrakathaLogo}
+                src={BRAND_MEDIA.logoUrl}
                 alt="Chitrakatha emblem"
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  if (e.currentTarget.src !== chitrakathaLogo) {
+                    e.currentTarget.src = chitrakathaLogo;
+                  }
+                }}
                 className="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover border border-ochre/70 shadow-sm shrink-0"
               />
               <span className="font-serif text-2xl md:text-3xl tracking-[0.18em] font-semibold text-indigo-deep">

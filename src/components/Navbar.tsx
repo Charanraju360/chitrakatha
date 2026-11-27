@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import chitrakathaLogo from '@/assets/images/chitrakatha-logo.jpg';
-import { BRAND, NAV_ITEMS } from '@/data/siteConfig';
+import { BRAND, BRAND_MEDIA, NAV_ITEMS } from '@/data/siteConfig';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { editorialTransition, MOTION_TIMING } from '@/lib/motion';
@@ -89,8 +89,14 @@ export const Navbar: React.FC<NavbarProps> = () => {
           aria-label={`${BRAND.name} — Home`}
         >
           <img
-            src={chitrakathaLogo}
+            src={BRAND_MEDIA.logoUrl}
             alt="Chitrakatha emblem"
+            referrerPolicy="no-referrer"
+            onError={(e) => {
+              if (e.currentTarget.src !== chitrakathaLogo) {
+                e.currentTarget.src = chitrakathaLogo;
+              }
+            }}
             className="w-12 h-12 md:w-14 md:h-14 rounded-full object-cover border border-ochre/70 shadow-sm shrink-0"
           />
           <div className="flex flex-col">

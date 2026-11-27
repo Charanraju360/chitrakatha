@@ -82,8 +82,11 @@ chitrakatha/
 
 ## Deploying on Render
 
-This repository includes a [render.yaml](render.yaml) Blueprint configured as a Render Static Site (`npm ci && npm run build` publishing `dist/` with a `/* -> /index.html` SPA rewrite for React Router routes):
+This repository includes a [render.yaml](render.yaml) Blueprint configured as a Render **Static Site** (recommended for this frontend-only React + Vite SPA):
 
 1. Push the repository to GitHub/GitLab.
-2. In the Render dashboard, select **New + → Blueprint** (or **Static Site**) and connect the repository.
-3. Optionally set `VITE_CONTACT_EMAIL`, `VITE_WHATSAPP_NUMBER`, and `VITE_INSTAGRAM_URL` in Render's Environment settings, then deploy.
+2. In the Render dashboard, select **New + → Blueprint** (or **Static Site**) and connect the repository (`npm ci && npm run build`, publish directory `dist`, rewrite `/*` → `/index.html`).
+3. If deploying as a Render **Web Service** instead, set:
+   - **Build Command:** `npm ci && npm run build`
+   - **Start Command:** `npm run preview -- --host 0.0.0.0 --port $PORT` (or `npm start`)
+4. Optionally set `VITE_CONTACT_EMAIL`, `VITE_WHATSAPP_NUMBER`, and `VITE_INSTAGRAM_URL` in Render's Environment settings, then deploy.

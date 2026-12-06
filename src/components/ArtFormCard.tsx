@@ -12,8 +12,7 @@ interface ArtFormCardProps {
 }
 
 /**
- * Editorial art-form showcase card with varied asymmetric layouts,
- * numbered exhibition tags, and selection indicators.
+ * Atelier art-form showcase card on cotton card stock.
  */
 export const ArtFormCard: React.FC<ArtFormCardProps> = ({
   artForm,
@@ -32,10 +31,8 @@ export const ArtFormCard: React.FC<ArtFormCardProps> = ({
 
   return (
     <article
-      className={`group border transition-colors duration-300 ${
-        isSelected
-          ? 'border-madder bg-ivory/85 shadow-sm'
-          : 'border-indigo/20 bg-parchment hover:border-ochre'
+      className={`group ck-stock border transition-colors duration-200 ${
+        isSelected ? 'border-ink ring-1 ring-ink' : 'border-card-edge hover:border-ink/50'
       }`}
     >
       <div
@@ -49,7 +46,7 @@ export const ArtFormCard: React.FC<ArtFormCardProps> = ({
           onClick={() => onSelect(artForm)}
           aria-expanded={isSelected}
           aria-label={`Inspect ${artForm.title} details`}
-          className={`relative block w-full text-left overflow-hidden bg-ivory focus-visible:outline-none ${
+          className={`relative block w-full text-left overflow-hidden bg-paper-2 cursor-pointer ${
             isHorizontalFeature ? 'md:col-span-6' : ''
           }`}
         >
@@ -71,7 +68,7 @@ export const ArtFormCard: React.FC<ArtFormCardProps> = ({
             />
           )}
 
-          <span className="absolute top-3.5 left-3.5 bg-cream/95 border border-ochre/65 px-2.5 py-1 ck-meta text-[10px] text-madder font-bold">
+          <span className="absolute top-3 left-3 bg-card border border-card-edge px-2.5 py-0.5 text-xs text-ink num">
             {artForm.number}
           </span>
         </button>
@@ -84,41 +81,41 @@ export const ArtFormCard: React.FC<ArtFormCardProps> = ({
         >
           <div className="space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="ck-meta text-[10px] text-madder">{artForm.classification}</span>
+              <span className="ck-pencil">{artForm.classification}</span>
               {isSelected && (
-                <span className="ck-meta text-[10px] text-ochre-dark font-semibold">Selected</span>
+                <span className="text-xs text-accent font-medium">Selected</span>
               )}
             </div>
 
-            <h4 className="font-serif text-2xl md:text-3xl text-indigo-deep leading-tight">
+            <h4 className="font-display text-2xl md:text-3xl font-normal text-ink leading-tight">
               <button
                 type="button"
                 onClick={() => onSelect(artForm)}
-                className="text-left hover:text-madder transition-colors"
+                className="text-left hover:text-accent transition-colors cursor-pointer"
               >
                 {artForm.title}
               </button>
             </h4>
 
-            <p className="font-sans text-sm text-charcoal leading-relaxed">{artForm.shortIntro}</p>
+            <p className="ck-body text-sm">{artForm.shortIntro}</p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-ochre/30">
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-rule">
             <button
               type="button"
               onClick={() => onSelect(artForm)}
-              className="inline-flex items-center gap-2 bg-ochre/20 border border-ochre/60 px-3 py-1.5 text-xs uppercase tracking-[0.16em] font-semibold text-madder hover:bg-madder hover:text-[#FAF6ED] hover:border-madder transition-colors"
+              className="ck-btn ck-btn-sm whitespace-nowrap"
             >
-              {isSelected ? 'Viewing Details' : 'Discover Expression'}
-              <ArrowRight size={14} />
+              {isSelected ? 'Viewing details' : 'Discover'}
+              <ArrowRight size={14} strokeWidth={1.5} />
             </button>
 
             <Link
               to={`/art-forms/${artForm.slug}`}
-              className="ck-link-editorial text-xs uppercase tracking-[0.15em] font-medium text-madder hover:text-indigo-deep"
+              className="ck-link-slate text-sm whitespace-nowrap"
             >
-              Full Page
-              <ArrowUpRight size={14} />
+              Full essay
+              <ArrowUpRight size={14} strokeWidth={1.5} />
             </Link>
           </div>
         </div>

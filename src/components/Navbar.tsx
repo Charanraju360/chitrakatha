@@ -11,14 +11,13 @@ import { editorialTransition, MOTION_TIMING } from '@/lib/motion';
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
 
 interface NavbarProps {
-  /** Retained for route layout compatibility; header stays warm cream with black logo and indigo links. */
   overHero?: boolean;
 }
 
 /**
- * Sticky museum-editorial navigation bar.
- * Cream background with black brand typography, Indigo Blue navigation items,
- * and real-time IntersectionObserver active-section sync.
+ * Atelier edge-aligned exhibition navigation bar.
+ * Limewash paper surface with hairline rule, Sentient wordmark,
+ * and Hanken Grotesk sentence-case links with slate active underline.
  */
 export const Navbar: React.FC<NavbarProps> = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -30,7 +29,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 48);
+    const onScroll = () => setScrolled(window.scrollY > 36);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -65,16 +64,13 @@ export const Navbar: React.FC<NavbarProps> = () => {
   };
 
   return (
-    <motion.header
-      initial={prefersReducedMotion ? false : { opacity: 0, y: -12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={editorialTransition(MOTION_TIMING.text, 0.12)}
-      className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-cream/95 backdrop-blur-sm border-b border-ochre/40 text-black ${
-        scrolled || mobileOpen ? 'shadow-[0_2px_16px_rgba(27,54,93,0.08)]' : ''
+    <header
+      className={`fixed top-0 inset-x-0 z-(--z-sticky-nav) bg-paper border-b border-rule text-ink transition-shadow duration-200 ${
+        scrolled || mobileOpen ? 'shadow-card' : ''
       }`}
     >
       <nav
-        className="ck-container flex items-center justify-between h-20 md:h-24"
+        className="ck-container flex items-center justify-between h-16 md:h-20 gap-6"
         aria-label="Primary exhibition navigation"
       >
         <Link
@@ -85,8 +81,8 @@ export const Navbar: React.FC<NavbarProps> = () => {
               window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
             }
           }}
-          className="group flex items-center gap-3.5 leading-none focus-visible:outline-none"
-          aria-label={`${BRAND.name} — Home`}
+          className="group flex items-center gap-3 leading-none shrink-0"
+          aria-label={`${BRAND.name}, Home`}
         >
           <img
             src={BRAND_MEDIA.logoUrl}
@@ -97,21 +93,16 @@ export const Navbar: React.FC<NavbarProps> = () => {
                 e.currentTarget.src = chitrakathaLogo;
               }
             }}
-            className="w-12 h-12 md:w-14 md:h-14 rounded-full object-cover border border-ochre/70 shadow-sm shrink-0"
+            className="w-9 h-9 md:w-10 md:h-10 rounded-card object-cover border border-rule shrink-0"
           />
-          <div className="flex flex-col">
-            <span className="font-serif text-xl md:text-2xl tracking-[0.18em] font-semibold text-black">
-              {BRAND.name}
-            </span>
-            <span className="text-[10px] tracking-[0.26em] uppercase mt-0.5 text-black/75">
-              {BRAND.pronunciation}
-            </span>
-          </div>
+          <span className="font-display text-xl md:text-2xl font-normal text-ink tracking-display">
+            Chitrakatha
+          </span>
         </Link>
 
-        {/* Desktop Links in Indigo Blue with animated active indicator */}
+        {/* Desktop Links: Hanken Grotesk 400, sentence case, untracked */}
         <ul className="hidden lg:flex items-center gap-7">
-          {NAV_ITEMS.map((item) => {
+          {NAV_ITEMS.filter((item) => item.id !== 'contact').map((item) => {
             const isActive = isHome && activeSection === item.id;
             return (
               <li key={item.id} className="relative">
@@ -119,38 +110,40 @@ export const Navbar: React.FC<NavbarProps> = () => {
                   href={isHome ? item.href : `/${item.href}`}
                   onClick={(e) => handleNavClick(e, item.id)}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`relative py-1.5 text-[12px] font-medium tracking-[0.16em] uppercase transition-colors duration-300 ${
+                  className={`py-1 text-sm font-body transition-colors duration-200 whitespace-nowrap ${
                     isActive
-                      ? 'active text-indigo-deep font-semibold'
-                      : 'text-indigo hover:text-madder'
+                      ? 'text-ink underline decoration-accent underline-offset-4'
+                      : 'text-ink-2 hover:text-ink'
                   }`}
                 >
                   {item.label}
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active-indicator"
-                      transition={editorialTransition(MOTION_TIMING.hover)}
-                      className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-madder"
-                      aria-hidden="true"
-                    />
-                  )}
                 </a>
               </li>
             );
           })}
         </ul>
 
-        {/* Mobile Menu Trigger */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-exhibition-menu"
-          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="lg:hidden p-2 -mr-2 rounded-sm text-indigo hover:bg-ivory transition-colors"
-        >
-          {mobileOpen ? <X size={22} strokeWidth={1.6} /> : <Menu size={22} strokeWidth={1.6} />}
-        </button>
+        <div className="flex items-center gap-3 shrink-0">
+          <a
+            href={isHome ? '#contact' : '/#contact'}
+            onClick={(e) => handleNavClick(e, 'contact')}
+            className="hidden sm:inline-flex ck-btn ck-btn-sm whitespace-nowrap"
+          >
+            Inquire
+          </a>
+
+          {/* Mobile Menu Trigger */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-exhibition-menu"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="lg:hidden p-2 -mr-2 rounded-pill text-ink hover:bg-paper-2 transition-colors"
+          >
+            {mobileOpen ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile Drawer */}
@@ -158,39 +151,39 @@ export const Navbar: React.FC<NavbarProps> = () => {
         {mobileOpen && (
           <motion.div
             id="mobile-exhibition-menu"
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: '6%' }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: '6%' }}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={editorialTransition(MOTION_TIMING.hover)}
-            className="lg:hidden bg-cream border-b border-ochre/45 text-indigo"
+            className="lg:hidden bg-paper border-b border-rule text-ink"
           >
-            <div className="ck-container py-6 flex flex-col gap-1">
-              {NAV_ITEMS.map((item, idx) => {
-                const isActive = isHome && activeSection === item.id;
-                return (
-                  <a
-                    key={item.id}
-                    href={isHome ? item.href : `/${item.href}`}
-                    onClick={(e) => handleNavClick(e, item.id)}
-                    aria-current={isActive ? 'location' : undefined}
-                    className={`flex items-baseline justify-between py-3 border-b border-ochre/25 last:border-none transition-colors ${
-                      isActive
-                        ? 'active text-madder font-semibold'
-                        : 'text-indigo hover:text-madder'
-                    }`}
-                  >
-                    <span className="font-serif text-2xl">{item.label}</span>
-                    <span className="ck-meta text-ochre-dark">0{idx + 1}</span>
-                  </a>
-                );
-              })}
-              <p className="pt-4 text-xs text-madder italic font-serif">
+            <div className="ck-container py-6 flex flex-col">
+              <div className="ck-ruled">
+                {NAV_ITEMS.map((item, idx) => {
+                  const isActive = isHome && activeSection === item.id;
+                  return (
+                    <a
+                      key={item.id}
+                      href={isHome ? item.href : `/${item.href}`}
+                      onClick={(e) => handleNavClick(e, item.id)}
+                      aria-current={isActive ? 'location' : undefined}
+                      className={`flex items-baseline justify-between py-3 transition-colors ${
+                        isActive ? 'text-accent' : 'text-ink hover:text-accent'
+                      }`}
+                    >
+                      <span className="font-display text-xl">{item.label}</span>
+                      <span className="ck-pencil num">0{idx + 1}</span>
+                    </a>
+                  );
+                })}
+              </div>
+              <p className="pt-4 text-sm text-muted font-body">
                 “{BRAND.philosophy}”
               </p>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 };

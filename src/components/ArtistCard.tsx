@@ -10,8 +10,7 @@ interface ArtistCardProps {
 }
 
 /**
- * Editorial artist discovery card highlighting craft discipline,
- * illustrative profile transparency, and artist voice.
+ * Atelier artist discovery card on cotton card stock.
  */
 export const ArtistCard: React.FC<ArtistCardProps> = ({ artist }) => {
   const artFormTitles = artist.artForms
@@ -19,10 +18,10 @@ export const ArtistCard: React.FC<ArtistCardProps> = ({ artist }) => {
     .filter(Boolean);
 
   return (
-    <article className="group border border-indigo/20 bg-cream flex flex-col justify-between transition-colors hover:border-ochre">
+    <article className="group ck-stock border border-card-edge flex flex-col justify-between transition-colors hover:border-ink/50">
       <Link to={`/artists/${artist.slug}`} className="block overflow-hidden">
         {artist.portraitImage.url ? (
-          <div className="aspect-[4/3] overflow-hidden bg-ivory">
+          <div className="aspect-[4/3] overflow-hidden bg-paper-2 border-b border-card-edge">
             <img
               src={artist.portraitImage.url}
               alt={artist.portraitImage.alt}
@@ -41,26 +40,26 @@ export const ArtistCard: React.FC<ArtistCardProps> = ({ artist }) => {
       </Link>
 
       <div className="p-6 flex-1 flex flex-col justify-between gap-5">
-        <div className="space-y-2.5">
-          <span className="ck-meta text-[10px] text-madder block">
-            {artist.isIllustrativeProfile ? 'Illustrative Artist Profile' : 'Featured Artist'}
+        <div className="space-y-2">
+          <span className="ck-pencil block">
+            {artist.isIllustrativeProfile ? 'Illustrative artist profile' : 'Featured artist'}
           </span>
-          <h3 className="font-serif text-2xl text-indigo-deep leading-snug">
-            <Link to={`/artists/${artist.slug}`} className="hover:text-madder transition-colors">
+          <h3 className="font-display text-2xl font-normal text-ink leading-snug">
+            <Link to={`/artists/${artist.slug}`} className="hover:text-accent transition-colors">
               {artist.name}
             </Link>
           </h3>
-          <p className="font-sans text-xs text-charcoal/80">{artist.region}</p>
-          <p className="font-sans text-sm text-charcoal leading-relaxed">{artist.shortBio}</p>
+          <p className="text-xs text-muted">{artist.region}</p>
+          <p className="ck-body text-sm">{artist.shortBio}</p>
         </div>
 
-        <div className="space-y-4 pt-3 border-t border-[rgba(173,138,80,0.2)]">
+        <div className="space-y-4 pt-3 border-t border-rule">
           {artFormTitles.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {artFormTitles.map((title) => (
                 <span
                   key={title}
-                  className="text-[11px] px-2.5 py-0.5 bg-ivory border border-[rgba(173,138,80,0.3)] text-warm-brown"
+                  className="text-xs px-2.5 py-0.5 bg-paper border border-rule text-ink-2 rounded-pill"
                 >
                   {title}
                 </span>
@@ -70,10 +69,10 @@ export const ArtistCard: React.FC<ArtistCardProps> = ({ artist }) => {
 
           <Link
             to={`/artists/${artist.slug}`}
-            className="ck-link-editorial text-xs uppercase tracking-[0.16em] text-indigo hover:text-madder"
+            className="ck-link-slate text-sm whitespace-nowrap"
           >
-            View Profile
-            <ArrowUpRight size={14} />
+            View profile
+            <ArrowUpRight size={14} strokeWidth={1.5} />
           </Link>
         </div>
       </div>

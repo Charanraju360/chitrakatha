@@ -9,19 +9,16 @@ interface LayoutProps {
 }
 
 /**
- * Global museum exhibition shell:
- * skip-to-content accessibility link, subtle handmade paper grain,
- * scroll progress hairline, sticky editorial navbar, main landmark, and footer.
+ * Global Atelier exhibition shell:
+ * skip-to-content accessibility link, luminous limewash air,
+ * scroll hairline, edge-aligned navbar, main landmark, and colophon footer.
  */
 export const Layout: React.FC<LayoutProps> = ({ children, overHero = false }) => {
   return (
-    <div className="relative min-h-screen flex flex-col bg-parchment text-charcoal">
+    <div className="ck-air relative min-h-screen flex flex-col bg-paper text-ink-2">
       <a href="#main-content" className="ck-skip-link">
         Skip to exhibition content
       </a>
-
-      {/* Low-opacity non-blocking handmade paper texture */}
-      <div className="ck-paper-grain" aria-hidden="true" />
 
       <ScrollProgress />
       <Navbar overHero={overHero} />

@@ -7,16 +7,15 @@ import { SectionHeading } from '@/components/SectionHeading';
 import { ARTISTS } from '@/data/artists';
 
 /**
- * SECTION 04 — STORIES ON CANVAS ("Discover the Art. Feel the Story.")
- * Main editorial artwork discovery gallery with physics-based hanging Picture Rail
- * paired with artist discovery profiles.
+ * SECTION 04: STORIES ON CANVAS
+ * Interactive Picture Rail gallery paired with artist studio profiles.
  */
 export const StoriesOnCanvas: React.FC = () => {
   return (
     <section
       id="gallery"
       aria-labelledby="gallery-heading"
-      className="ck-section bg-parchment border-b border-[rgba(173,138,80,0.28)]"
+      className="ck-section bg-paper border-b border-rule"
     >
       <div className="space-y-12">
         <div className="ck-container">
@@ -24,8 +23,7 @@ export const StoriesOnCanvas: React.FC = () => {
             <div id="gallery-heading">
               <SectionHeading
                 roomNumber="04"
-                eyebrow="Stories on Canvas"
-                title="Discover the Art. Feel the Story."
+                title="Discover the art. Feel the story."
                 subtitle="Browse illustrative works suspended along our interactive exhibition rail. Hover, slide, or lift any framed piece to read its backstory, gallery label, and inquiry details."
               />
             </div>
@@ -35,20 +33,20 @@ export const StoriesOnCanvas: React.FC = () => {
         <ArtworkGallery />
 
         <div className="ck-container space-y-12">
-          <HeritageDivider variant="mandala" label="Artists & Collectives" />
+          <HeritageDivider variant="mandala" label="Artists and collectives" />
 
           {/* Artist Discovery Grid */}
           <div className="space-y-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-rule pb-4">
               <div>
-                <span className="ck-meta text-madder block">Discover the Hands</span>
-                <h3 className="font-serif text-3xl md:text-4xl text-indigo-deep mt-1">
-                  Artists &amp; Studio Profiles
+                <span className="ck-pencil block">Discover the hands</span>
+                <h3 className="font-display text-3xl font-normal text-ink mt-1">
+                  Artists and studio profiles
                 </h3>
               </div>
-              <p className="font-sans text-xs text-charcoal max-w-md">
-                Profiles below are clearly labelled illustrative samples demonstrating how artist
-                voices and disciplines are presented across Chitrakatha.
+              <p className="ck-body text-xs max-w-md">
+                Profiles below are illustrative samples demonstrating how artist voices and
+                disciplines are presented across Chitrakatha.
               </p>
             </div>
 

@@ -101,9 +101,9 @@ export const ArtworkGallery: React.FC = () => {
 
   return (
     <div className="space-y-8">
-      {/* Editorial Filter Bar */}
-      <div className="ck-container space-y-6">
-        <div className="border-y border-ochre/40 py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      {/* Atelier Ruled Filter Bar */}
+      <div className="ck-container space-y-5">
+        <div className="border-y border-rule py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           {/* Status Pills */}
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by availability">
             {STATUS_FILTERS.map((status) => {
@@ -116,13 +116,13 @@ export const ArtworkGallery: React.FC = () => {
                     setStatusFilter(status);
                   }}
                   aria-pressed={active}
-                  className={`px-3.5 py-1.5 text-[11px] uppercase tracking-[0.16em] border transition-colors ${
+                  className={`px-3.5 py-1.5 text-sm rounded-pill border transition-colors cursor-pointer ${
                     active
-                      ? 'bg-madder text-[#FAF6ED] border-madder font-medium'
-                      : 'bg-cream text-indigo border-indigo/30 hover:border-madder hover:text-madder'
+                      ? 'bg-ink text-paper border-ink'
+                      : 'bg-paper text-ink-2 border-rule hover:border-ink hover:text-ink'
                   }`}
                 >
-                  {status === 'All' ? 'All Works' : status}
+                  {status === 'All' ? 'All works' : status}
                 </button>
               );
             })}
@@ -130,16 +130,16 @@ export const ArtworkGallery: React.FC = () => {
 
           {/* Art Form & Artist Selectors */}
           <div className="flex flex-wrap items-center gap-4">
-            <label className="flex items-center gap-2 text-xs text-indigo">
-              <span className="ck-meta text-[10px]">Art Form</span>
+            <label className="flex items-center gap-2 text-sm text-ink-2">
+              <span className="ck-meta text-xs">Art form</span>
               <select
                 value={artFormFilter}
                 onChange={(e) => {
                   setArtFormFilter(e.target.value);
                 }}
-                className="bg-cream border border-indigo/35 px-3 py-1.5 text-xs text-indigo focus:border-madder focus:outline-none"
+                className="bg-paper border border-rule rounded-pill px-3 py-1.5 text-sm text-ink focus:border-accent focus:outline-none"
               >
-                <option value="all">All Expressions</option>
+                <option value="all">All expressions</option>
                 {ART_FORMS.map((af) => (
                   <option key={af.slug} value={af.slug}>
                     {af.title}
@@ -148,16 +148,16 @@ export const ArtworkGallery: React.FC = () => {
               </select>
             </label>
 
-            <label className="flex items-center gap-2 text-xs text-indigo">
-              <span className="ck-meta text-[10px]">Artist</span>
+            <label className="flex items-center gap-2 text-sm text-ink-2">
+              <span className="ck-meta text-xs">Artist</span>
               <select
                 value={artistFilter}
                 onChange={(e) => {
                   setArtistFilter(e.target.value);
                 }}
-                className="bg-cream border border-indigo/35 px-3 py-1.5 text-xs text-indigo focus:border-madder focus:outline-none"
+                className="bg-paper border border-rule rounded-pill px-3 py-1.5 text-sm text-ink focus:border-accent focus:outline-none"
               >
-                <option value="all">All Studios</option>
+                <option value="all">All studios</option>
                 {ARTISTS.map((artist) => (
                   <option key={artist.id} value={artist.id}>
                     {artist.name.replace(' (Illustrative Profile)', '')}
@@ -170,7 +170,7 @@ export const ArtworkGallery: React.FC = () => {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="ck-link-editorial text-[11px] uppercase tracking-[0.15em] text-madder"
+                className="ck-link-slate text-sm cursor-pointer"
               >
                 Reset
               </button>
@@ -179,13 +179,13 @@ export const ArtworkGallery: React.FC = () => {
         </div>
 
         {/* Results Count */}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-warm-brown">
+        <div className="flex flex-wrap items-center justify-between gap-2 ck-pencil">
           <span>
-            Showing <strong className="text-charcoal font-medium">{filteredArtworks.length}</strong>{' '}
+            Showing <strong className="text-ink font-medium num">{filteredArtworks.length}</strong>{' '}
             illustrative exhibition works on the hanging rail
           </span>
           <span>
-            Hover to light a frame, drag along the rail to feel natural sway &amp; contact, click to lift and inspect the back.
+            Hover to light a frame, drag along the rail, or click to lift and inspect the back.
           </span>
         </div>
       </div>
@@ -193,16 +193,16 @@ export const ArtworkGallery: React.FC = () => {
       {/* Physics-Based Hanging Picture Rail Wall */}
       {railItems.length === 0 ? (
         <div className="ck-container">
-          <div className="border border-[rgba(173,138,80,0.3)] bg-ivory/45 p-12 text-center space-y-4">
-            <p className="font-serif text-2xl text-charcoal">
+          <div className="ck-stock border border-card-edge p-12 text-center space-y-4">
+            <p className="font-display text-2xl text-ink">
               No artworks match this combination of filters.
             </p>
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-2 bg-vermilion text-parchment px-5 py-2.5 text-xs uppercase tracking-[0.16em]"
+              className="ck-btn ck-btn-sm"
             >
-              Show All Artworks
+              Show all artworks
             </button>
           </div>
         </div>
@@ -212,19 +212,19 @@ export const ArtworkGallery: React.FC = () => {
           caption="Brush along the exhibition rail to illuminate a work, slide frames gently, or lift one off the wall to read its label."
           autoplay={false}
           labels={{
-            front: 'Front View',
-            back: 'Gallery Label',
-            close: 'Return to Wall',
-            open: 'Click to lift & flip',
+            front: 'Front view',
+            back: 'Gallery label',
+            close: 'Return to wall',
+            open: 'Click to lift and flip',
           }}
           renderDetailAction={(item) =>
             item.href ? (
               <Link
                 to={item.href}
-                className="inline-flex items-center gap-2 bg-vermilion text-parchment px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-medium hover:bg-indian-red transition-colors"
+                className="ck-btn ck-btn-sm whitespace-nowrap"
               >
-                Read Full Story &amp; Inquire
-                <ArrowUpRight size={14} strokeWidth={1.6} />
+                Read full story
+                <ArrowUpRight size={14} strokeWidth={1.5} />
               </Link>
             ) : null
           }
@@ -239,10 +239,10 @@ export const ArtworkGallery: React.FC = () => {
                   window.history.replaceState(null, '', '/#commissions');
                 }
               }}
-              className="inline-flex items-center gap-2 bg-ochre text-charcoal px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold hover:bg-madder hover:text-[#FAF6ED] transition-colors shadow-sm"
+              className="ck-btn ck-btn-sm whitespace-nowrap"
             >
-              Commission a Bespoke Story
-              <ArrowUpRight size={14} strokeWidth={1.6} />
+              Commission a bespoke story
+              <ArrowUpRight size={14} strokeWidth={1.5} />
             </a>
           }
         />

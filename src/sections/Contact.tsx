@@ -15,10 +15,9 @@ interface ContactProps {
 }
 
 /**
- * SECTION 07 — CONTACT ("Every Story Begins With a Conversation.")
- * Light ivory unified desk panels with Madder Crimson accent lines,
- * dark Indigo Blue serif headings, crisp charcoal sans-serif copy,
- * and the consolidated Inquiry Form.
+ * SECTION 07: CONTACT
+ * Atelier letterpress desk channels, ruled exhibition notes subscription,
+ * and the consolidated Inquiry Form on cotton card stock.
  */
 export const Contact: React.FC<ContactProps> = ({
   inquiryMode,
@@ -46,37 +45,38 @@ export const Contact: React.FC<ContactProps> = ({
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="ck-section bg-cream"
+      className="ck-section bg-paper-2"
     >
       <div className="ck-container space-y-14">
         <SectionReveal>
           <div id="contact-heading">
             <SectionHeading
               roomNumber="07"
-              eyebrow="Contact"
-              title="Every Story Begins With a Conversation."
+              title="Every story begins with a conversation."
               subtitle="Whether you are drawn to an artwork, curious about an artistic tradition, or considering a bespoke commission for your space, reach us through one unified desk below."
             />
           </div>
         </SectionReveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left: Unified Desk Information on soft ivory with Madder Crimson accent lines */}
+          {/* Left: Unified Desk Channels & Exhibition Notes */}
           <div className="lg:col-span-5 space-y-8">
-            <div className="bg-ivory/85 text-charcoal border border-ochre/45 border-t-4 border-t-madder p-7 space-y-6">
-              <div className="flex items-center justify-between gap-3 border-b border-madder/60 pb-3">
-                <span className="ck-meta text-madder">Unified Desk Channels</span>
-                <span className="h-px w-10 bg-madder" aria-hidden="true" />
+            <div className="ck-stock p-7 md:p-8 space-y-5">
+              <div className="flex items-baseline justify-between border-b border-ink pb-3">
+                <h3 className="font-display text-xl font-normal text-ink">
+                  Unified desk channels
+                </h3>
+                <span className="ck-pencil">Direct</span>
               </div>
 
-              <div className="space-y-5 text-sm divide-y divide-madder/35">
-                <div className="flex items-start gap-3.5 pt-1">
-                  <Mail size={17} className="text-madder shrink-0 mt-0.5" strokeWidth={1.6} />
+              <div className="ck-ruled space-y-4 text-sm">
+                <div className="border-t-0 flex items-start gap-3.5 pt-1">
+                  <Mail size={16} className="text-muted shrink-0 mt-0.5" strokeWidth={1.5} />
                   <div>
-                    <p className="ck-meta text-[10px] text-madder">Email Placeholder</p>
+                    <p className="ck-meta text-xs">Email</p>
                     <a
                       href={`mailto:${SITE_CONTACT.emailPlaceholder}`}
-                      className="ck-link-editorial text-charcoal hover:text-madder mt-0.5"
+                      className="ck-link-slate text-ink mt-0.5"
                     >
                       {SITE_CONTACT.emailPlaceholder}
                     </a>
@@ -84,24 +84,20 @@ export const Contact: React.FC<ContactProps> = ({
                 </div>
 
                 <div className="flex items-start gap-3.5 pt-4">
-                  <MessageCircle
-                    size={17}
-                    className="text-madder shrink-0 mt-0.5"
-                    strokeWidth={1.6}
-                  />
+                  <MessageCircle size={16} className="text-muted shrink-0 mt-0.5" strokeWidth={1.5} />
                   <div>
-                    <p className="ck-meta text-[10px] text-madder">WhatsApp Business</p>
+                    <p className="ck-meta text-xs">WhatsApp Business</p>
                     {whatsappUrl ? (
                       <a
                         href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="ck-link-editorial text-charcoal hover:text-madder mt-0.5"
+                        className="ck-link-slate text-ink mt-0.5"
                       >
-                        Message Studio on WhatsApp
+                        Message studio on WhatsApp
                       </a>
                     ) : (
-                      <p className="font-sans text-xs text-charcoal mt-0.5">
+                      <p className="text-xs text-muted mt-0.5">
                         {SITE_CONTACT.whatsappDisplayPlaceholder}
                       </p>
                     )}
@@ -109,18 +105,14 @@ export const Contact: React.FC<ContactProps> = ({
                 </div>
 
                 <div className="flex items-start gap-3.5 pt-4">
-                  <Instagram
-                    size={17}
-                    className="text-madder shrink-0 mt-0.5"
-                    strokeWidth={1.6}
-                  />
+                  <Instagram size={16} className="text-muted shrink-0 mt-0.5" strokeWidth={1.5} />
                   <div>
-                    <p className="ck-meta text-[10px] text-madder">Instagram Placeholder</p>
+                    <p className="ck-meta text-xs">Instagram</p>
                     <a
                       href={SITE_CONTACT.instagramUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="ck-link-editorial text-charcoal hover:text-madder mt-0.5"
+                      className="ck-link-slate text-ink mt-0.5"
                     >
                       {SITE_CONTACT.instagramHandlePlaceholder}
                     </a>
@@ -129,50 +121,50 @@ export const Contact: React.FC<ContactProps> = ({
               </div>
             </div>
 
-            {/* Quiet Exhibition Dispatch / Newsletter */}
-            <div className="bg-ivory/85 text-charcoal border border-ochre/45 border-t-4 border-t-madder p-7 space-y-4">
-              <div className="flex items-center justify-between gap-3 border-b border-madder/60 pb-3">
-                <span className="ck-meta text-madder">Exhibition Notes</span>
-                <span className="h-px w-8 bg-madder" aria-hidden="true" />
+            {/* Quiet Exhibition Dispatch */}
+            <div className="ck-stock p-7 md:p-8 space-y-4">
+              <div className="border-b border-ink pb-3">
+                <h3 className="font-display text-xl font-normal text-ink">
+                  Receive seasonal stories and new works
+                </h3>
               </div>
-              <h3 className="font-serif text-2xl text-indigo-deep">
-                Receive Seasonal Stories &amp; New Works
-              </h3>
-              <p className="font-sans text-xs text-charcoal leading-relaxed">
+              <p className="ck-body text-xs">
                 Occasional letters introducing newly documented crafts, artist reflections,
                 and workshop announcements.
               </p>
 
               {newsletterDone ? (
-                <div role="status" className="flex items-center gap-2 text-xs text-madder pt-1">
+                <div role="status" className="flex items-center gap-2 text-xs text-accent pt-1">
                   <CheckCircle2 size={15} />
                   <span>
                     Saved {newsletterEmail} locally (connect mailing provider for production dispatch).
                   </span>
                 </div>
               ) : (
-                <form onSubmit={handleNewsletter} className="space-y-3" noValidate>
-                  <div className="flex flex-col sm:flex-row gap-2.5">
-                    <label className="sr-only" htmlFor="newsletter-email">
-                      Email address for exhibition updates
-                    </label>
-                    <input
-                      id="newsletter-email"
-                      type="email"
-                      value={newsletterEmail}
-                      onChange={(e) => setNewsletterEmail(e.target.value)}
-                      placeholder="your@email.com"
-                      className="flex-1 bg-cream border border-indigo/40 px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal/50 focus:border-madder focus:outline-none"
-                    />
+                <form onSubmit={handleNewsletter} className="space-y-4" noValidate>
+                  <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
+                    <div className="flex-1">
+                      <label className="sr-only" htmlFor="newsletter-email">
+                        Email address for exhibition updates
+                      </label>
+                      <input
+                        id="newsletter-email"
+                        type="email"
+                        value={newsletterEmail}
+                        onChange={(e) => setNewsletterEmail(e.target.value)}
+                        placeholder="your@email.com"
+                        className="ck-input-ruled"
+                      />
+                    </div>
                     <button
                       type="submit"
-                      className="bg-ochre text-charcoal px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-semibold hover:bg-madder hover:text-[#FAF6ED] transition-colors shrink-0"
+                      className="ck-btn ck-btn-sm shrink-0 whitespace-nowrap"
                     >
                       Subscribe
                     </button>
                   </div>
                   {newsletterError && (
-                    <p role="alert" className="text-xs text-madder font-medium">
+                    <p role="alert" className="text-xs text-error font-medium">
                       {newsletterError}
                     </p>
                   )}

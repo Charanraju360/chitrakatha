@@ -3,10 +3,10 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import chitrakathaLogo from '@/assets/images/chitrakatha-logo.jpg';
 import { BRAND, BRAND_MEDIA, NAV_ITEMS, SITE_CONTACT } from '@/data/siteConfig';
 import { buildWhatsAppInquiryUrl } from '@/lib/whatsapp';
-import { HeritageDivider } from './HeritageDivider';
 
 /**
- * Minimal, editorial museum colophon footer.
+ * Atelier colophon block footer.
+ * Deep umber ink on warm paper-2 stock, hairline rules, Sentient wordmark.
  */
 export const Footer: React.FC = () => {
   const location = useLocation();
@@ -28,12 +28,12 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-ivory border-t border-ochre/40 text-charcoal">
+    <footer className="bg-paper-2 border-t border-rule text-ink">
       <div className="ck-container py-14 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 items-start">
           {/* Brand Colophon */}
           <div className="md:col-span-5 space-y-4">
-            <Link to="/" className="inline-flex items-center gap-4">
+            <Link to="/" className="inline-flex items-center gap-3.5">
               <img
                 src={BRAND_MEDIA.logoUrl}
                 alt="Chitrakatha emblem"
@@ -43,28 +43,28 @@ export const Footer: React.FC = () => {
                     e.currentTarget.src = chitrakathaLogo;
                   }
                 }}
-                className="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover border border-ochre/70 shadow-sm shrink-0"
+                className="w-12 h-12 rounded-card object-cover border border-rule shrink-0"
               />
-              <span className="font-serif text-2xl md:text-3xl tracking-[0.18em] font-semibold text-indigo-deep">
-                {BRAND.name}
+              <span className="font-display text-2xl md:text-3xl font-light text-ink">
+                Chitrakatha
               </span>
             </Link>
-            <p className="font-serif italic text-xl text-charcoal/90 leading-snug max-w-md">
-              “{BRAND.footerStatement}”
+            <p className="font-body text-base text-ink-2 leading-relaxed max-w-md">
+              {BRAND.footerStatement}
             </p>
-            <p className="ck-meta text-madder">{BRAND.tagline}</p>
+            <p className="ck-meta">{BRAND.tagline}</p>
           </div>
 
           {/* Exhibition Rooms Navigation */}
           <div className="md:col-span-4 space-y-3">
-            <p className="ck-meta text-ochre-dark">Exhibition Vedikas</p>
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5">
+            <p className="ck-meta text-ink">Exhibition rooms</p>
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 ck-ruled pt-3">
               {NAV_ITEMS.map((item) => (
-                <li key={item.id}>
+                <li key={item.id} className="border-t-0">
                   <a
                     href={isHome ? item.href : `/${item.href}`}
                     onClick={(e) => handleLinkClick(e, item.id)}
-                    className="ck-link-editorial text-sm text-indigo hover:text-madder"
+                    className="ck-link-editorial text-sm text-ink-2 hover:text-accent"
                   >
                     {item.label}
                   </a>
@@ -73,64 +73,56 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Studio Inquiry Placeholders */}
+          {/* Curatorial Desk */}
           <div className="md:col-span-3 space-y-3">
-            <p className="ck-meta text-ochre-dark">Curatorial Desk</p>
-            <div className="space-y-3 text-sm text-warm-brown">
-              <p>
-                <span className="block text-[11px] uppercase tracking-[0.14em] text-indigo/80">
-                  Email (Placeholder)
-                </span>
+            <p className="ck-meta text-ink">Curatorial desk</p>
+            <div className="ck-ruled pt-3 space-y-3 text-sm text-ink-2">
+              <div className="border-t-0">
+                <span className="block ck-meta text-xs">Email</span>
                 <a
                   href={`mailto:${SITE_CONTACT.emailPlaceholder}`}
-                  className="ck-link-editorial text-indigo hover:text-madder"
+                  className="ck-link-editorial text-ink hover:text-accent"
                 >
                   {SITE_CONTACT.emailPlaceholder}
                 </a>
-              </p>
-              <p>
-                <span className="block text-[11px] uppercase tracking-[0.14em] text-indigo/80">
-                  WhatsApp
-                </span>
+              </div>
+              <div className="pt-3">
+                <span className="block ck-meta text-xs">WhatsApp</span>
                 {whatsappUrl ? (
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="ck-link-editorial text-indigo hover:text-madder"
+                    className="ck-link-editorial text-ink hover:text-accent"
                   >
                     Connect on WhatsApp
                   </a>
                 ) : (
-                  <span className="text-xs text-warm-brown">
+                  <span className="text-xs text-muted">
                     {SITE_CONTACT.whatsappDisplayPlaceholder}
                   </span>
                 )}
-              </p>
-              <p>
-                <span className="block text-[11px] uppercase tracking-[0.14em] text-indigo/80">
-                  Instagram (Placeholder)
-                </span>
+              </div>
+              <div className="pt-3">
+                <span className="block ck-meta text-xs">Instagram</span>
                 <a
                   href={SITE_CONTACT.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ck-link-editorial text-indigo hover:text-madder"
+                  className="ck-link-editorial text-ink hover:text-accent"
                 >
                   {SITE_CONTACT.instagramHandlePlaceholder}
                 </a>
-              </p>
+              </div>
             </div>
           </div>
         </div>
 
-        <HeritageDivider variant="floral" className="my-10" />
-
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-warm-brown">
+        <div className="mt-12 pt-6 border-t border-rule flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted">
           <p>
             © {new Date().getFullYear()} {BRAND.name} ({BRAND.pronunciation}). Digital Cultural Exhibition.
           </p>
-          <p className="font-serif italic text-sm text-warm-brown">
+          <p className="text-sm text-ink-2">
             {BRAND.philosophy}
           </p>
         </div>

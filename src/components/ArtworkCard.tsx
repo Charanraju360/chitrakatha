@@ -9,7 +9,6 @@ import { EDITORIAL_EASE, MOTION_TIMING } from '@/lib/motion';
 
 interface ArtworkCardProps {
   artwork: Artwork;
-  /** Optional asymmetric vertical stagger offset on desktop */
   offsetTop?: boolean;
 }
 
@@ -20,14 +19,13 @@ const ASPECT_MAP: Record<Artwork['primaryImage']['aspectRatio'], string> = {
 };
 
 const STATUS_BADGE_MAP: Record<Artwork['status'], string> = {
-  Available: 'bg-parchment/95 text-vermilion border-vermilion/40',
-  Sold: 'bg-charcoal/90 text-ivory border-brass/40',
-  'Commission Available': 'bg-ivory/95 text-burnt-orange border-brass/50',
+  Available: 'bg-card text-ink border-card-edge',
+  Sold: 'bg-ink text-paper border-ink',
+  'Commission Available': 'bg-paper-2 text-ink border-rule',
 };
 
 /**
- * Museum-editorial artwork card for Stories on Canvas.
- * Varied image ratios, hover image scale (1.045), metadata lift, and minimal serif typography.
+ * Atelier matted artwork card for Stories on Canvas.
  */
 export const ArtworkCard: React.FC<ArtworkCardProps> = ({ artwork, offsetTop = false }) => {
   const prefersReducedMotion = useReducedMotion();
@@ -44,10 +42,10 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({ artwork, offsetTop = f
     >
       <Link
         to={`/artworks/${artwork.slug}`}
-        className="relative block overflow-hidden border border-[rgba(173,138,80,0.32)] bg-ivory"
+        className="relative block overflow-hidden ck-mat border border-card-edge"
       >
         {artwork.primaryImage.url ? (
-          <div className={`w-full ${aspectClass} overflow-hidden`}>
+          <div className={`w-full ${aspectClass} overflow-hidden border border-card-edge bg-paper-2`}>
             <img
               src={artwork.primaryImage.url}
               alt={artwork.primaryImage.alt}
@@ -64,59 +62,56 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = ({ artwork, offsetTop = f
           />
         )}
 
-        {/* Small Availability Label */}
         <span
-          className={`absolute top-3.5 left-3.5 ck-meta text-[10px] px-2.5 py-1 border backdrop-blur-xs ${
-            STATUS_BADGE_MAP[artwork.status]
-          }`}
+          className={`absolute top-5 left-5 text-xs px-2.5 py-0.5 border ${STATUS_BADGE_MAP[artwork.status]}`}
         >
           {artwork.status}
         </span>
       </Link>
 
-      {/* Minimal Museum Plaque Metadata */}
+      {/* Wall Plaque Metadata */}
       <div className="pt-4 space-y-2 ck-artwork-meta-shift">
-        <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.16em] text-warm-brown">
+        <div className="flex items-center justify-between gap-2 ck-pencil">
           <span>{artwork.artFormLabel}</span>
           <span>{artwork.dimensions.split('(')[0].trim()}</span>
         </div>
 
-        <h3 className="font-serif text-2xl md:text-[1.7rem] leading-snug text-charcoal">
+        <h3 className="font-display text-2xl font-normal leading-snug text-ink">
           <Link
             to={`/artworks/${artwork.slug}`}
-            className="hover:text-vermilion transition-colors inline-flex items-baseline gap-1.5"
+            className="hover:text-accent transition-colors inline-flex items-baseline gap-1.5"
           >
             <span>{artwork.title}</span>
           </Link>
         </h3>
 
-        <p className="text-xs text-warm-brown">
+        <p className="text-xs text-muted">
           {artwork.artistName}
-          {artwork.region ? ` · ${artwork.region}` : ''}
+          {artwork.region ? `, ${artwork.region}` : ''}
         </p>
 
-        <p className="text-sm text-warm-brown/95 leading-relaxed line-clamp-2">
+        <p className="ck-body text-sm line-clamp-2">
           {artwork.shortStory}
         </p>
 
-        <div className="pt-2 flex items-center justify-between gap-3 border-t border-[rgba(173,138,80,0.2)]">
+        <div className="pt-3 flex items-center justify-between gap-3 border-t border-rule">
           <div>
-            <span className="font-serif text-lg text-charcoal font-medium">
+            <span className="font-display text-lg text-ink num">
               {artwork.priceInr
                 ? `₹${artwork.priceInr.toLocaleString('en-IN')}`
-                : 'Commission on Inquiry'}
+                : 'Commission on inquiry'}
             </span>
-            <span className="block text-[10px] uppercase tracking-[0.12em] text-warm-brown/80">
-              Illustrative Sample
+            <span className="block ck-pencil">
+              Illustrative sample
             </span>
           </div>
 
           <Link
             to={`/artworks/${artwork.slug}`}
-            className="ck-link-editorial text-xs uppercase tracking-[0.15em] text-charcoal hover:text-vermilion"
+            className="ck-link-slate text-sm whitespace-nowrap"
           >
-            Read Story
-            <ArrowUpRight size={14} />
+            Read story
+            <ArrowUpRight size={14} strokeWidth={1.5} />
           </Link>
         </div>
       </div>

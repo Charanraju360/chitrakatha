@@ -22,7 +22,6 @@ interface InquiryFormProps {
   priceInr?: number | null;
   artFormTitle?: string;
   compact?: boolean;
-  /** Enable switching between General Inquiry and Custom Commission inside one unified form. */
   allowInquiryMode?: boolean;
   selectedMode?: InquiryMode;
   onModeChange?: (mode: InquiryMode) => void;
@@ -31,8 +30,7 @@ interface InquiryFormProps {
 }
 
 /**
- * Unified curatorial and commission inquiry form.
- * Uses Indigo Blue for all form labels and fields with Madder Crimson accent lines.
+ * Atelier letterpress inquiry card on cotton stock with ruled fields.
  */
 export const InquiryForm: React.FC<InquiryFormProps> = ({
   contextType,
@@ -122,21 +120,21 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
   };
 
   return (
-    <div className="border border-indigo/25 border-t-4 border-t-madder bg-ivory/75 p-6 md:p-7 space-y-5">
-      <div className="space-y-1.5 border-b border-madder/45 pb-4">
-        <span className="ck-meta text-madder block">
-          {isCommissionMode ? 'Commission & Curatorial Desk' : 'Curatorial Inquiry'}
+    <div className="ck-stock-framed p-8 md:p-10 space-y-6">
+      <div className="relative z-10 space-y-2 border-b border-ink pb-4">
+        <span className="ck-pencil block">
+          {isCommissionMode ? 'Commission and curatorial desk' : 'Curatorial inquiry'}
         </span>
-        <h3 className="font-serif text-2xl md:text-3xl text-indigo-deep">
+        <h3 className="font-display text-2xl md:text-3xl font-light text-ink">
           {artworkTitle
-            ? 'Inquire About This Artwork'
+            ? 'Inquire about this artwork'
             : isCommissionMode
-            ? 'Commission a Bespoke Artwork'
-            : `Inquire About ${artFormTitle || 'Chitrakatha'}`}
+            ? 'Commission a bespoke artwork'
+            : `Inquire about ${artFormTitle || 'Chitrakatha'}`}
         </h3>
-        <p className="font-sans text-xs text-charcoal leading-relaxed">
+        <p className="ck-body text-xs">
           {isCommissionMode
-            ? 'Every custom piece is shaped collaboratively. Share your preferred art form, space, and vision—dimensions and pricing are confirmed directly with the artist.'
+            ? 'Every custom piece is shaped collaboratively. Share your preferred art form, space, and vision; dimensions and pricing are confirmed directly with the artist.'
             : 'All acquisitions and inquiries begin with a personal conversation to confirm availability, framing, and timelines.'}
         </p>
       </div>
@@ -145,7 +143,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
         <div
           role="group"
           aria-label="Inquiry purpose"
-          className="grid grid-cols-2 border border-indigo/35 bg-cream p-1 gap-1"
+          className="relative z-10 grid grid-cols-2 border border-rule bg-paper p-1 gap-1 rounded-pill"
         >
           {(
             [
@@ -160,10 +158,10 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleModeSwitch(option.id)}
-                className={`py-2 px-3 text-[11px] uppercase tracking-[0.16em] font-medium transition-colors ${
+                className={`py-2 px-3 text-sm rounded-pill transition-colors cursor-pointer ${
                   active
-                    ? 'bg-madder text-[#FAF6ED]'
-                    : 'text-indigo hover:text-madder'
+                    ? 'bg-ink text-paper'
+                    : 'text-ink-2 hover:text-ink'
                 }`}
               >
                 {option.label}
@@ -174,81 +172,81 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
       )}
 
       {/* WhatsApp Business Prefilled Action */}
-      <div className="space-y-2">
+      <div className="relative z-10 space-y-2">
         {whatsappUrl ? (
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2.5 bg-ochre text-charcoal px-5 py-3 text-xs uppercase tracking-[0.16em] font-semibold hover:bg-madder hover:text-[#FAF6ED] transition-colors"
+            className="w-full ck-btn whitespace-nowrap"
           >
-            <MessageCircle size={16} strokeWidth={1.6} />
-            {isCommissionMode ? 'Send Commission Brief via WhatsApp' : 'Inquire via WhatsApp Business'}
+            <MessageCircle size={16} strokeWidth={1.5} />
+            {isCommissionMode ? 'Send commission brief via WhatsApp' : 'Inquire via WhatsApp Business'}
           </a>
         ) : (
-          <div className="border-l-2 border-madder bg-cream p-3.5 text-xs text-charcoal space-y-1">
-            <div className="flex items-center gap-2 font-medium text-indigo-deep">
-              <MessageCircle size={14} className="text-madder shrink-0" />
-              <span>WhatsApp Business Inquiry Ready</span>
+          <div className="border-l border-accent bg-paper/70 p-3.5 text-xs text-ink-2 space-y-1">
+            <div className="flex items-center gap-2 font-medium text-ink">
+              <MessageCircle size={14} className="text-accent shrink-0" />
+              <span>WhatsApp Business inquiry ready</span>
             </div>
-            <p className="font-sans text-charcoal/85">
-              Set <code className="text-indigo bg-ivory px-1">VITE_WHATSAPP_NUMBER</code> in{' '}
-              <code className="text-indigo bg-ivory px-1">.env.local</code> to activate
+            <p>
+              Set <code className="text-ink bg-paper-2 px-1">VITE_WHATSAPP_NUMBER</code> in{' '}
+              <code className="text-ink bg-paper-2 px-1">.env.local</code> to activate
               one-click prefilled WhatsApp messages ({SITE_CONTACT.whatsappDisplayPlaceholder}).
             </p>
           </div>
         )}
       </div>
 
-      <div className="flex items-center gap-3">
-        <span className="h-px flex-1 bg-madder/55" />
-        <span className="ck-meta text-[10px] text-indigo">
-          {isCommissionMode ? 'Or Complete Your Commission Brief' : 'Or Send a Curatorial Note'}
+      <div className="relative z-10 flex items-center gap-3">
+        <span className="h-px flex-1 bg-rule" />
+        <span className="ck-pencil">
+          {isCommissionMode ? 'Or complete your commission brief' : 'Or send a curatorial note'}
         </span>
-        <span className="h-px flex-1 bg-madder/55" />
+        <span className="h-px flex-1 bg-rule" />
       </div>
 
       {submitted ? (
         <div
           role="status"
-          className="border border-madder/50 bg-cream p-5 space-y-2 text-sm text-charcoal"
+          className="relative z-10 border border-rule bg-paper p-5 space-y-2 text-sm text-ink-2"
         >
-          <div className="flex items-center gap-2 text-madder font-medium">
+          <div className="flex items-center gap-2 text-accent font-medium">
             <CheckCircle2 size={17} />
             <span>
               {isCommissionMode
-                ? `Commission Brief Prepared for ${name}`
-                : `Inquiry Prepared for ${name}`}
+                ? `Commission brief prepared for ${name}`
+                : `Inquiry prepared for ${name}`}
             </span>
           </div>
-          <p className="font-sans text-xs text-warm-brown leading-relaxed">
+          <p className="text-xs leading-relaxed">
             {isCommissionMode ? (
               <>
-                Your <strong className="text-indigo">{selectedArtForm}</strong> brief ({dimensions})
+                Your <strong className="text-ink">{selectedArtForm}</strong> brief ({dimensions})
                 has been recorded locally for this preview session.{' '}
               </>
             ) : (
               'Your note has been recorded locally for this preview session. '
             )}
             Connect a backend endpoint or email relay to deliver inquiries directly to{' '}
-            <span className="text-indigo font-medium">{SITE_CONTACT.emailPlaceholder}</span>.
+            <span className="text-ink font-medium">{SITE_CONTACT.emailPlaceholder}</span>.
           </p>
           <button
             type="button"
             onClick={() => setSubmitted(false)}
-            className="ck-link-editorial text-xs uppercase tracking-[0.15em] text-madder pt-1"
+            className="ck-link-slate text-sm pt-1 cursor-pointer"
           >
-            Edit Inquiry
+            Edit inquiry
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+        <form onSubmit={handleSubmit} className="relative z-10 space-y-5" noValidate>
           {isCommissionMode && (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label className="block space-y-1.5">
-                  <span className="ck-meta text-[11px] text-indigo font-semibold block">
-                    Select Art Form *
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <label className="block space-y-1">
+                  <span className="ck-meta text-xs text-ink block">
+                    Select art form *
                   </span>
                   <select
                     value={selectedArtForm}
@@ -256,24 +254,24 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
                       setSelectedArtForm(e.target.value);
                       onArtFormChange?.(e.target.value);
                     }}
-                    className="w-full bg-cream border border-indigo/45 px-3.5 py-2.5 text-sm text-indigo focus:border-madder focus:outline-none"
+                    className="ck-input-ruled"
                   >
                     {ART_FORMS.map((af) => (
                       <option key={af.id} value={af.title}>
-                        {af.number} · {af.title}
+                        {af.number} {af.title}
                       </option>
                     ))}
                   </select>
                 </label>
 
-                <label className="block space-y-1.5">
-                  <span className="ck-meta text-[11px] text-indigo font-semibold block">
-                    Approximate Dimensions
+                <label className="block space-y-1">
+                  <span className="ck-meta text-xs text-ink block">
+                    Approximate dimensions
                   </span>
                   <select
                     value={dimensions}
                     onChange={(e) => setDimensions(e.target.value)}
-                    className="w-full bg-cream border border-indigo/45 px-3.5 py-2.5 text-sm text-indigo focus:border-madder focus:outline-none"
+                    className="ck-input-ruled"
                   >
                     {COMMISSION_DIMENSION_PRESETS.map((dim) => (
                       <option key={dim} value={dim}>
@@ -284,25 +282,25 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
                 </label>
               </div>
 
-              <label className="block space-y-1.5">
-                <span className="ck-meta text-[11px] text-indigo font-semibold block">
-                  Indicative Budget in INR (Optional)
+              <label className="block space-y-1">
+                <span className="ck-meta text-xs text-ink block">
+                  Indicative budget in INR (optional)
                 </span>
                 <input
                   type="text"
                   value={budget}
                   onChange={(e) => setBudget(e.target.value)}
                   placeholder="e.g. ₹15,000 – ₹30,000 (final quote confirmed with artist)"
-                  className="w-full bg-cream border border-indigo/45 px-3.5 py-2.5 text-sm text-indigo placeholder:text-indigo/50 focus:border-madder focus:outline-none"
+                  className="ck-input-ruled"
                 />
               </label>
             </>
           )}
 
-          <div className={`grid grid-cols-1 ${compact ? '' : 'sm:grid-cols-2'} gap-4`}>
-            <label className="block space-y-1.5">
-              <span className="ck-meta text-[11px] text-indigo font-semibold block">
-                Your Name *
+          <div className={`grid grid-cols-1 ${compact ? '' : 'sm:grid-cols-2'} gap-5`}>
+            <label className="block space-y-1">
+              <span className="ck-meta text-xs text-ink block">
+                Your name *
               </span>
               <input
                 type="text"
@@ -310,13 +308,13 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Ananya Rao"
                 required
-                className="w-full bg-cream border border-indigo/45 px-3.5 py-2.5 text-sm text-indigo placeholder:text-indigo/50 focus:border-madder focus:outline-none"
+                className="ck-input-ruled"
               />
             </label>
 
-            <label className="block space-y-1.5">
-              <span className="ck-meta text-[11px] text-indigo font-semibold block">
-                Email or Phone *
+            <label className="block space-y-1">
+              <span className="ck-meta text-xs text-ink block">
+                Email or phone *
               </span>
               <input
                 type="text"
@@ -324,14 +322,14 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
                 onChange={(e) => setContact(e.target.value)}
                 placeholder="you@example.com / +91..."
                 required
-                className="w-full bg-cream border border-indigo/45 px-3.5 py-2.5 text-sm text-indigo placeholder:text-indigo/50 focus:border-madder focus:outline-none"
+                className="ck-input-ruled"
               />
             </label>
           </div>
 
-          <label className="block space-y-1.5">
-            <span className="ck-meta text-[11px] text-indigo font-semibold block">
-              {isCommissionMode ? 'Describe Your Inspiration & Space *' : 'Your Message *'}
+          <label className="block space-y-1">
+            <span className="ck-meta text-xs text-ink block">
+              {isCommissionMode ? 'Describe your inspiration and space *' : 'Your message *'}
             </span>
             <textarea
               rows={compact ? 3 : 4}
@@ -343,22 +341,22 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({
                   : 'Share a question about an artwork, tradition, or exhibition...'
               }
               required
-              className="w-full bg-cream border border-indigo/45 px-3.5 py-2.5 text-sm text-indigo placeholder:text-indigo/50 focus:border-madder focus:outline-none resize-y"
+              className="ck-input-ruled resize-y"
             />
           </label>
 
           {error && (
-            <p role="alert" className="text-xs text-madder font-medium">
+            <p role="alert" className="text-xs text-error font-medium">
               {error}
             </p>
           )}
 
           <button
             type="submit"
-            className="w-full inline-flex items-center justify-center gap-2.5 bg-madder text-[#FAF6ED] px-5 py-3 text-xs uppercase tracking-[0.18em] font-medium hover:bg-madder-dark transition-colors"
+            className="w-full ck-btn whitespace-nowrap"
           >
-            <Send size={14} strokeWidth={1.6} />
-            {isCommissionMode ? 'Submit Commission Inquiry' : 'Submit Inquiry Note'}
+            <Send size={14} strokeWidth={1.5} />
+            {isCommissionMode ? 'Submit commission inquiry' : 'Submit inquiry note'}
           </button>
         </form>
       )}

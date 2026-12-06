@@ -937,13 +937,13 @@ export function PictureRailGallery({
       />
       {(eyebrow || heading) && (
         <header className="relative z-10 flex flex-col items-center gap-2 px-6 pt-7 text-center">
+          {heading && (
+            <h2 className="text-balance text-2xl font-normal sm:text-3xl">{heading}</h2>
+          )}
           {eyebrow && (
-            <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-muted-foreground">
+            <p className="text-sm text-muted">
               {eyebrow}
             </p>
-          )}
-          {heading && (
-            <h2 className="text-balance text-2xl font-medium tracking-tight sm:text-3xl">{heading}</h2>
           )}
         </header>
       )}
@@ -1060,19 +1060,13 @@ export function PictureRailGallery({
               {item.tag && (
                 <span
                   data-label
-                  className={`absolute whitespace-nowrap rounded-[3px] border px-2 py-[3px] text-[10px] font-bold leading-none tabular-nums shadow-[0_1px_3px_rgba(26,23,21,0.12)] transition-colors ${
+                  className={`absolute whitespace-nowrap rounded-pill border px-2 py-[3px] text-xs leading-none tabular-nums shadow-card transition-colors ${
                     lit
-                      ? "border-ochre-dark bg-ochre text-charcoal"
-                      : "border-ochre/80 bg-cream text-ochre-dark"
+                      ? "border-ink bg-ink text-paper"
+                      : "border-card-edge bg-card text-ink-2"
                   }`}
                   style={{ top: top + h + 10, right: 0 }}
                 >
-                  {lit && (
-                    <span
-                      aria-hidden="true"
-                      className="mr-1 inline-block size-1.5 rounded-full bg-madder align-middle"
-                    />
-                  )}
                   {item.tag}
                 </span>
               )}
@@ -1203,7 +1197,7 @@ export function PictureRailGallery({
                 stop();
                 choose(i);
               }}
-              className={`h-1.5 rounded-full outline-none transition-[width,background-color] duration-300 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none ${
+              className={`h-1.5 rounded-full outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none ${
                 carouselIndex === i ? "w-6 bg-foreground" : "w-1.5 bg-foreground/25 hover:bg-foreground/45"
               }`}
             />
@@ -1943,7 +1937,7 @@ function Detail({
     >
       <div
         aria-hidden="true"
-        className={`absolute inset-0 bg-background/90 backdrop-blur-xl transition-opacity duration-300 motion-reduce:transition-none ${
+        className={`absolute inset-0 bg-paper/95 transition-opacity duration-300 motion-reduce:transition-none ${
           shown ? "opacity-100" : "opacity-0"
         }`}
         onClick={dismiss}
@@ -2016,12 +2010,12 @@ function Detail({
             shown ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
           }`}
         >
-          <p className="font-mono text-[11px] tracking-[0.2em] text-muted-foreground">
-            {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-          </p>
-          <h3 id={titleId} className="font-serif text-3xl font-medium tracking-tight text-indigo-deep sm:text-4xl">
+          <h3 id={titleId} className="font-display text-3xl font-light text-ink sm:text-4xl">
             {item.title}
           </h3>
+          <p className="text-xs text-muted num">
+            {String(index + 1).padStart(2, "0")} of {String(total).padStart(2, "0")}
+          </p>
           {byline && <p className="font-sans text-sm text-charcoal">{byline}</p>}
           {item.tag && <p className="text-lg font-bold tabular-nums text-ochre-dark">{item.tag}</p>}
           {item.details && item.details.length > 0 && (

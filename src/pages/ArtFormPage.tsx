@@ -19,8 +19,8 @@ export const ArtFormPage: React.FC = () => {
 
   useDocumentHead({
     title: artForm
-      ? `${artForm.title} — CHITRAKATHA`
-      : 'Art Form Not Found — CHITRAKATHA',
+      ? `${artForm.title}, CHITRAKATHA`
+      : 'Art Form Not Found, CHITRAKATHA',
     description: artForm
       ? `${artForm.shortIntro} (${artForm.classification})`
       : 'Requested art form exhibition essay could not be located.',
@@ -32,10 +32,9 @@ export const ArtFormPage: React.FC = () => {
     return (
       <Layout>
         <div className="ck-container pt-32 pb-24 space-y-6">
-          <p className="ck-meta text-vermilion">Archive Entry Not Found</p>
-          <h1 className="ck-heading-section text-charcoal">Art form not found.</h1>
-          <Link to="/#art-forms" className="ck-link-editorial text-sm uppercase tracking-[0.16em]">
-            <ArrowLeft size={15} /> Return to Art Forms
+          <h1 className="ck-heading-section text-ink">Art form not found.</h1>
+          <Link to="/#art-forms" className="ck-link-slate text-sm">
+            <ArrowLeft size={15} strokeWidth={1.5} /> Return to Art Forms
           </Link>
         </div>
       </Layout>
@@ -51,22 +50,21 @@ export const ArtFormPage: React.FC = () => {
         <article className="ck-container pt-28 md:pt-36 pb-24 space-y-16">
           <Link
             to="/#art-forms"
-            className="ck-link-editorial text-xs uppercase tracking-[0.16em] text-warm-brown hover:text-vermilion"
+            className="ck-link-slate text-sm"
           >
-            <ArrowLeft size={14} /> Back to Explore the Art Forms
+            <ArrowLeft size={14} strokeWidth={1.5} /> Back to Explore the Art Forms
           </Link>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-6 space-y-6">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="ck-meta text-vermilion">Expression {artForm.number}</span>
-                <span className="h-px w-6 bg-brass/60" aria-hidden="true" />
-                <span className="ck-meta text-warm-brown">{artForm.collectionTitle}</span>
+              <div className="flex flex-wrap items-center gap-3 ck-pencil">
+                <span className="num">Expression {artForm.number}</span>
+                <span>{artForm.collectionTitle}</span>
               </div>
 
-              <h1 className="ck-heading-section text-charcoal">{artForm.title}</h1>
+              <h1 className="ck-heading-section text-ink">{artForm.title}</h1>
 
-              <span className="inline-block ck-meta text-[11px] px-3 py-1 border border-brass/45 bg-ivory text-charcoal">
+              <span className="inline-block text-xs px-3 py-1 border border-card-edge bg-card text-ink rounded-pill">
                 {artForm.classification}
               </span>
 
@@ -75,32 +73,30 @@ export const ArtFormPage: React.FC = () => {
               <HeritageDivider variant="hairline" />
 
               <div className="space-y-4">
-                <h2 className="ck-meta text-brass">Story &amp; Lineage</h2>
+                <h2 className="ck-meta text-ink">Story and lineage</h2>
                 <p className="ck-body">{artForm.detailedStory}</p>
-                <p className="text-sm text-warm-brown leading-relaxed">
-                  {artForm.culturalContext}
-                </p>
+                <p className="ck-body text-sm">{artForm.culturalContext}</p>
                 {artForm.region && (
-                  <p className="text-xs uppercase tracking-[0.15em] text-brass pt-1">
-                    Regional Reference: {artForm.region}
+                  <p className="ck-pencil pt-1">
+                    Regional reference: {artForm.region}
                   </p>
                 )}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-ivory/60 border border-[rgba(173,138,80,0.32)] p-6">
+              <div className="ck-stock border border-card-edge grid grid-cols-1 sm:grid-cols-2 gap-6 p-6">
                 <div>
-                  <h3 className="ck-meta text-vermilion mb-2.5">Materials</h3>
-                  <ul className="space-y-1.5 text-sm text-charcoal">
+                  <h3 className="ck-meta text-ink mb-2.5">Materials</h3>
+                  <ul className="space-y-1.5 text-sm text-ink-2">
                     {artForm.materials.map((m) => (
-                      <li key={m}>• {m}</li>
+                      <li key={m}>{m}</li>
                     ))}
                   </ul>
                 </div>
                 <div>
-                  <h3 className="ck-meta text-vermilion mb-2.5">Techniques</h3>
-                  <ul className="space-y-1.5 text-sm text-charcoal">
+                  <h3 className="ck-meta text-ink mb-2.5">Techniques</h3>
+                  <ul className="space-y-1.5 text-sm text-ink-2">
                     {artForm.techniques.map((t) => (
-                      <li key={t}>• {t}</li>
+                      <li key={t}>{t}</li>
                     ))}
                   </ul>
                 </div>
@@ -108,36 +104,38 @@ export const ArtFormPage: React.FC = () => {
             </div>
 
             <div className="lg:col-span-6 space-y-8">
-              <MaskImageReveal className="border border-[rgba(173,138,80,0.38)] bg-ivory">
-                {artForm.image.url ? (
-                  <img
-                    src={artForm.image.url}
-                    alt={artForm.image.alt}
-                    className="w-full aspect-[4/5] object-cover"
-                  />
-                ) : (
-                  <IllustrativePlaceholder
-                    label={artForm.title}
-                    caption={artForm.image.alt}
-                    aspectClass="aspect-[4/5]"
-                  />
-                )}
-              </MaskImageReveal>
+              <div className="ck-mat border border-card-edge">
+                <MaskImageReveal className="border border-card-edge bg-paper-2">
+                  {artForm.image.url ? (
+                    <img
+                      src={artForm.image.url}
+                      alt={artForm.image.alt}
+                      className="w-full aspect-[4/5] object-cover"
+                    />
+                  ) : (
+                    <IllustrativePlaceholder
+                      label={artForm.title}
+                      caption={artForm.image.alt}
+                      aspectClass="aspect-[4/5]"
+                    />
+                  )}
+                </MaskImageReveal>
+              </div>
 
               {/* Featured Artist Attribution */}
               {featuredArtists.length > 0 && (
-                <div className="border border-[rgba(173,138,80,0.3)] bg-parchment p-6 space-y-3">
-                  <span className="ck-meta text-brass block">Practising Studio Attribution</span>
+                <div className="ck-stock border border-card-edge p-6 space-y-3">
+                  <span className="ck-pencil block">Practising studio attribution</span>
                   {featuredArtists.map((artist) => (
                     <div key={artist.id} className="space-y-1.5">
                       <Link
                         to={`/artists/${artist.slug}`}
-                        className="font-serif text-2xl text-charcoal hover:text-vermilion inline-flex items-center gap-2"
+                        className="font-display text-2xl font-normal text-ink hover:text-accent inline-flex items-center gap-2"
                       >
                         {artist.name}
-                        <ArrowUpRight size={16} />
+                        <ArrowUpRight size={16} strokeWidth={1.5} />
                       </Link>
-                      <p className="text-xs text-warm-brown">{artist.shortBio}</p>
+                      <p className="text-xs text-muted">{artist.shortBio}</p>
                     </div>
                   ))}
                 </div>
@@ -145,23 +143,23 @@ export const ArtFormPage: React.FC = () => {
             </div>
           </div>
 
-          <HeritageDivider variant="floral" label="Featured Creations" />
+          <HeritageDivider variant="floral" label="Featured creations" />
 
           {/* Featured Works in This Expression */}
           {featuredArtworks.length > 0 && (
             <section className="space-y-8">
-              <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-4">
                 <div>
-                  <span className="ck-meta text-vermilion block">Selected Works</span>
-                  <h2 className="font-serif text-3xl md:text-4xl text-charcoal mt-1">
+                  <span className="ck-pencil block">Selected works</span>
+                  <h2 className="font-display text-3xl md:text-4xl font-light text-ink mt-1">
                     Creations in {artForm.title}
                   </h2>
                 </div>
                 <Link
                   to="/#gallery"
-                  className="ck-link-editorial text-xs uppercase tracking-[0.16em] text-charcoal hover:text-vermilion"
+                  className="ck-link-slate text-sm"
                 >
-                  Open Full Gallery <ArrowUpRight size={14} />
+                  Open full gallery <ArrowUpRight size={14} strokeWidth={1.5} />
                 </Link>
               </div>
 

@@ -18,8 +18,8 @@ export const ArtistPage: React.FC = () => {
 
   useDocumentHead({
     title: artist
-      ? `${artist.name} — CHITRAKATHA`
-      : 'Artist Not Found — CHITRAKATHA',
+      ? `${artist.name}, CHITRAKATHA`
+      : 'Artist Not Found, CHITRAKATHA',
     description: artist
       ? artist.shortBio
       : 'Requested artist profile could not be located.',
@@ -39,10 +39,9 @@ export const ArtistPage: React.FC = () => {
     return (
       <Layout>
         <div className="ck-container pt-32 pb-24 space-y-6">
-          <p className="ck-meta text-vermilion">Archive Entry Not Found</p>
-          <h1 className="ck-heading-section text-charcoal">Artist profile not found.</h1>
-          <Link to="/#gallery" className="ck-link-editorial text-sm uppercase tracking-[0.16em]">
-            <ArrowLeft size={15} /> Return to Gallery
+          <h1 className="ck-heading-section text-ink">Artist profile not found.</h1>
+          <Link to="/#gallery" className="ck-link-slate text-sm">
+            <ArrowLeft size={15} strokeWidth={1.5} /> Return to gallery
           </Link>
         </div>
       </Layout>
@@ -58,38 +57,40 @@ export const ArtistPage: React.FC = () => {
         <article className="ck-container pt-28 md:pt-36 pb-24 space-y-16">
           <Link
             to="/#gallery"
-            className="ck-link-editorial text-xs uppercase tracking-[0.16em] text-warm-brown hover:text-vermilion"
+            className="ck-link-slate text-sm"
           >
-            <ArrowLeft size={14} /> Back to Stories on Canvas
+            <ArrowLeft size={14} strokeWidth={1.5} /> Back to Stories on Canvas
           </Link>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-5">
-              <MaskImageReveal className="border border-[rgba(173,138,80,0.35)] bg-ivory">
-                {artist.portraitImage.url ? (
-                  <img
-                    src={artist.portraitImage.url}
-                    alt={artist.portraitImage.alt}
-                    className="w-full aspect-[3/4] object-cover"
-                  />
-                ) : (
-                  <IllustrativePlaceholder
-                    label={artist.name}
-                    caption={artist.portraitImage.alt}
-                    aspectClass="aspect-[3/4]"
-                  />
-                )}
-              </MaskImageReveal>
+              <div className="ck-mat border border-card-edge">
+                <MaskImageReveal className="border border-card-edge bg-paper-2">
+                  {artist.portraitImage.url ? (
+                    <img
+                      src={artist.portraitImage.url}
+                      alt={artist.portraitImage.alt}
+                      className="w-full aspect-[3/4] object-cover"
+                    />
+                  ) : (
+                    <IllustrativePlaceholder
+                      label={artist.name}
+                      caption={artist.portraitImage.alt}
+                      aspectClass="aspect-[3/4]"
+                    />
+                  )}
+                </MaskImageReveal>
+              </div>
             </div>
 
             <div className="lg:col-span-7 space-y-6">
-              <span className="ck-meta text-vermilion block">{artist.roleLabel}</span>
-              <h1 className="ck-heading-artist text-charcoal">{artist.name}</h1>
-              <p className="ck-meta text-warm-brown">{artist.region}</p>
+              <span className="ck-pencil block">{artist.roleLabel}</span>
+              <h1 className="ck-heading-artist text-ink">{artist.name}</h1>
+              <p className="ck-meta text-ink-2">{artist.region}</p>
 
               <HeritageDivider variant="hairline" />
 
-              <blockquote className="ck-quote-editorial text-indian-red">
+              <blockquote className="ck-quote-editorial text-ink border-l border-ink pl-6">
                 “{artist.voiceQuote}”
               </blockquote>
 
@@ -97,16 +98,16 @@ export const ArtistPage: React.FC = () => {
 
               {practisedForms.length > 0 && (
                 <div className="space-y-3 pt-2">
-                  <span className="ck-meta text-brass block">Artistic Expressions</span>
+                  <span className="ck-meta text-ink block">Artistic expressions</span>
                   <div className="flex flex-wrap gap-3">
                     {practisedForms.map((af) => (
                       <Link
                         key={af.slug}
                         to={`/art-forms/${af.slug}`}
-                        className="inline-flex items-center gap-2 border border-[rgba(173,138,80,0.4)] bg-ivory/70 px-4 py-2 text-xs uppercase tracking-[0.14em] text-charcoal hover:border-vermilion hover:text-vermilion transition-colors"
+                        className="ck-btn ck-btn-sm whitespace-nowrap"
                       >
                         {af.title}
-                        <ArrowUpRight size={13} />
+                        <ArrowUpRight size={13} strokeWidth={1.5} />
                       </Link>
                     ))}
                   </div>
@@ -117,10 +118,10 @@ export const ArtistPage: React.FC = () => {
 
           {artistArtworks.length > 0 && (
             <>
-              <HeritageDivider variant="mandala" label="Works in Exhibition" />
+              <HeritageDivider variant="mandala" label="Works in exhibition" />
               <section className="space-y-8">
-                <h2 className="font-serif text-3xl md:text-4xl text-charcoal">
-                  Illustrative Works Attributed to This Profile
+                <h2 className="font-display text-3xl md:text-4xl font-light text-ink">
+                  Illustrative works attributed to this profile
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                   {artistArtworks.map((artwork) => (

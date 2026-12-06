@@ -16,8 +16,7 @@ interface ArtworkDetailProps {
 }
 
 /**
- * Full museum-catalogue artwork detail view with primary + process photography,
- * backstory, cultural context, artist attribution, specifications, and WhatsApp/curatorial inquiry.
+ * Atelier museum-catalogue artwork detail view.
  */
 export const ArtworkDetail: React.FC<ArtworkDetailProps> = ({ artwork }) => {
   const prefersReducedMotion = useReducedMotion();
@@ -40,32 +39,34 @@ export const ArtworkDetail: React.FC<ArtworkDetailProps> = ({ artwork }) => {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link
           to="/#gallery"
-          className="ck-link-editorial text-xs uppercase tracking-[0.16em] text-warm-brown hover:text-vermilion"
+          className="ck-link-slate text-sm"
         >
-          <ArrowLeft size={14} /> Back to Stories on Canvas
+          <ArrowLeft size={14} strokeWidth={1.5} /> Back to Stories on Canvas
         </Link>
 
-        <span className="ck-meta text-[11px] px-3 py-1 border border-brass/40 bg-ivory text-charcoal">
+        <span className="text-xs px-3 py-1 border border-card-edge bg-card text-ink rounded-pill">
           {artwork.status}
         </span>
       </div>
 
       {/* Main Exhibition Two-Column Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-        {/* Left: Primary & Process Photography */}
+        {/* Left: Matted Primary & Process Photography */}
         <div className="lg:col-span-7 space-y-5">
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, clipPath: 'inset(6% 0% 0% 0%)' }}
             animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
             transition={{ duration: MOTION_TIMING.section, ease: EDITORIAL_EASE }}
-            className="border border-[rgba(173,138,80,0.38)] bg-ivory overflow-hidden"
+            className="ck-mat border border-card-edge"
           >
             {currentFrame ? (
-              <img
-                src={currentFrame.url}
-                alt={currentFrame.alt}
-                className="w-full max-h-[78vh] object-cover"
-              />
+              <div className="overflow-hidden border border-card-edge bg-paper-2">
+                <img
+                  src={currentFrame.url}
+                  alt={currentFrame.alt}
+                  className="w-full max-h-[75vh] object-cover"
+                />
+              </div>
             ) : (
               <IllustrativePlaceholder
                 label={artwork.title}
@@ -73,18 +74,17 @@ export const ArtworkDetail: React.FC<ArtworkDetailProps> = ({ artwork }) => {
                 aspectClass="aspect-[4/5]"
               />
             )}
+            {currentFrame && (
+              <p className="mt-3 ck-pencil">
+                {currentFrame.caption}
+              </p>
+            )}
           </motion.div>
-
-          {currentFrame && (
-            <p className="text-xs text-warm-brown italic font-serif">
-              {currentFrame.caption}
-            </p>
-          )}
 
           {/* Process & Detail Thumbnails */}
           {galleryFrames.length > 1 && (
             <div className="space-y-2 pt-2">
-              <span className="ck-meta text-brass block">Exhibition &amp; Process Plates</span>
+              <span className="ck-meta block">Exhibition and process plates</span>
               <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
                 {galleryFrames.map((frame, idx) => {
                   const active = idx === activeIndex;
@@ -93,10 +93,10 @@ export const ArtworkDetail: React.FC<ArtworkDetailProps> = ({ artwork }) => {
                       key={`${frame.caption}-${idx}`}
                       type="button"
                       onClick={() => setActiveIndex(idx)}
-                      className={`border overflow-hidden text-left transition-colors ${
+                      className={`border overflow-hidden text-left transition-opacity cursor-pointer ${
                         active
-                          ? 'border-vermilion ring-1 ring-vermilion'
-                          : 'border-[rgba(173,138,80,0.35)] opacity-80 hover:opacity-100'
+                          ? 'border-ink ring-1 ring-ink'
+                          : 'border-card-edge opacity-80 hover:opacity-100'
                       }`}
                     >
                       <img
@@ -116,38 +116,37 @@ export const ArtworkDetail: React.FC<ArtworkDetailProps> = ({ artwork }) => {
         <div className="lg:col-span-5 space-y-7">
           <SectionReveal stagger className="space-y-4">
             <RevealItem>
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3 ck-pencil">
                 <Link
                   to={`/art-forms/${artwork.artFormSlug}`}
-                  className="ck-meta text-vermilion hover:text-indian-red"
+                  className="ck-link-slate text-xs"
                 >
                   {artwork.artFormLabel}
                 </Link>
-                <span className="h-px w-5 bg-brass/60" aria-hidden="true" />
-                <span className="ck-meta text-warm-brown">{artwork.classification}</span>
+                <span>{artwork.classification}</span>
               </div>
             </RevealItem>
 
             <RevealItem>
-              <h1 className="ck-heading-artwork text-charcoal">{artwork.title}</h1>
+              <h1 className="ck-heading-artwork text-ink">{artwork.title}</h1>
             </RevealItem>
 
             <RevealItem>
-              <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-warm-brown">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-ink-2">
                 <span>
                   By{' '}
                   {artist ? (
                     <Link
                       to={`/artists/${artist.slug}`}
-                      className="text-charcoal font-medium hover:text-vermilion underline underline-offset-4 decoration-brass/50"
+                      className="ck-link-slate font-medium"
                     >
                       {artist.name}
                     </Link>
                   ) : (
-                    <strong className="text-charcoal font-medium">{artwork.artistName}</strong>
+                    <strong className="text-ink font-medium">{artwork.artistName}</strong>
                   )}
                 </span>
-                {artwork.region && <span className="text-xs">{artwork.region}</span>}
+                {artwork.region && <span className="text-xs text-muted">{artwork.region}</span>}
               </div>
             </RevealItem>
           </SectionReveal>
@@ -155,73 +154,71 @@ export const ArtworkDetail: React.FC<ArtworkDetailProps> = ({ artwork }) => {
           <HeritageDivider variant="hairline" />
 
           {/* Price & Illustrative Notice */}
-          <div className="flex items-baseline justify-between gap-4 bg-ivory/70 border border-[rgba(173,138,80,0.3)] px-5 py-4">
+          <div className="ck-stock border border-card-edge flex items-baseline justify-between gap-4 px-5 py-4">
             <div>
-              <span className="ck-meta text-brass block">Illustrative Valuation</span>
-              <p className="font-serif text-3xl text-charcoal mt-0.5">
+              <span className="ck-pencil block">Illustrative valuation</span>
+              <p className="font-display text-3xl font-light text-ink mt-0.5 num">
                 {artwork.priceInr
                   ? `₹${artwork.priceInr.toLocaleString('en-IN')}`
-                  : 'Custom Quote'}
+                  : 'Custom quote'}
               </p>
             </div>
-            <span className="text-xs text-warm-brown text-right max-w-[12rem]">
+            <span className="text-xs text-muted text-right max-w-[12rem]">
               {artwork.priceNote}
             </span>
           </div>
 
           {/* Complete Backstory & Cultural Context */}
-          <div className="space-y-4">
-            <h2 className="ck-meta text-brass">The Story Within the Work</h2>
+          <div className="space-y-3">
+            <h2 className="ck-meta text-ink">The story within the work</h2>
             <p className="ck-body">{artwork.backstory}</p>
-            <p className="text-sm text-warm-brown leading-relaxed">
-              {artwork.culturalBackground}
-            </p>
+            <p className="ck-body text-sm">{artwork.culturalBackground}</p>
           </div>
 
           {/* Museum Plaque Specifications */}
-          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-y border-[rgba(173,138,80,0.28)] py-5 text-sm">
-            <div>
-              <dt className="ck-meta text-[10px] text-brass">Medium</dt>
-              <dd className="text-charcoal mt-1">{artwork.medium}</dd>
+          <dl className="ck-ruled grid grid-cols-1 sm:grid-cols-2 gap-4 py-5 text-sm">
+            <div className="border-t-0">
+              <dt className="ck-pencil">Medium</dt>
+              <dd className="text-ink mt-1">{artwork.medium}</dd>
             </div>
-            <div>
-              <dt className="ck-meta text-[10px] text-brass">Dimensions</dt>
-              <dd className="text-charcoal mt-1">{artwork.dimensions}</dd>
+            <div className="border-t-0">
+              <dt className="ck-pencil">Dimensions</dt>
+              <dd className="text-ink mt-1">{artwork.dimensions}</dd>
             </div>
-            <div className="sm:col-span-2">
-              <dt className="ck-meta text-[10px] text-brass">Materials &amp; Techniques</dt>
-              <dd className="text-warm-brown mt-1">
-                {artwork.materialsAndTechniques.join(' · ')}
+            <div className="sm:col-span-2 pt-3">
+              <dt className="ck-pencil">Materials and techniques</dt>
+              <dd className="text-ink-2 mt-1">
+                {artwork.materialsAndTechniques.join(', ')}
               </dd>
             </div>
-            <div className="sm:col-span-2">
-              <dt className="ck-meta text-[10px] text-brass">Framing &amp; Presentation</dt>
-              <dd className="text-warm-brown mt-1">{artwork.framingInfo}</dd>
+            <div className="sm:col-span-2 pt-3">
+              <dt className="ck-pencil">Framing and presentation</dt>
+              <dd className="text-ink-2 mt-1">{artwork.framingInfo}</dd>
             </div>
           </dl>
 
           {/* Artist Profile Card Summary */}
           {artist && (
-            <div className="border border-[rgba(173,138,80,0.3)] bg-parchment p-5 space-y-2.5">
+            <div className="ck-stock border border-card-edge p-5 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="ck-meta text-vermilion">Artist Attribution</span>
+                <span className="ck-pencil">Artist attribution</span>
                 <Link
                   to={`/artists/${artist.slug}`}
-                  className="ck-link-editorial text-xs uppercase tracking-[0.14em] text-charcoal hover:text-vermilion"
+                  className="ck-link-slate text-xs"
                 >
-                  Full Profile <ArrowUpRight size={13} />
+                  Full profile <ArrowUpRight size={13} strokeWidth={1.5} />
                 </Link>
               </div>
-              <p className="font-serif text-xl text-charcoal">{artist.name}</p>
-              <p className="font-serif italic text-base text-warm-brown">
+              <p className="font-display text-xl font-normal text-ink">{artist.name}</p>
+              <p className="text-sm text-ink-2">
                 “{artist.voiceQuote}”
               </p>
             </div>
           )}
 
           {artwork.isIllustrativeSample && (
-            <div className="flex items-start gap-2.5 text-xs text-warm-brown bg-ivory/45 border border-[rgba(173,138,80,0.25)] p-3.5">
-              <Info size={15} className="text-brass shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2.5 text-xs text-muted bg-paper-2 border border-rule p-3.5">
+              <Info size={15} className="text-accent shrink-0 mt-0.5" />
               <span>
                 This listing is an illustrative sample entry prepared for the Chitrakatha
                 exhibition. Availability and pricing are confirmed directly with the studio upon
